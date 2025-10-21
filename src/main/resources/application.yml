@@ -1,0 +1,41 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: test4
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: test4-client
+            client-secret: paOTwVJ5U1IWeNsH4eVDBo716dVUb6gC
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8080/realms/demo
+            authorization-uri: http://localhost:8080/realms/demo/protocol/openid-connect/auth
+            token-uri: http://localhost:8080/realms/demo/protocol/openid-connect/token
+            user-info-uri: http://localhost:8080/realms/demo/protocol/openid-connect/userinfo
+            jwk-set-uri: http://localhost:8080/realms/demo/protocol/openid-connect/certs
+            user-name-attribute: preferred_username
+
+keycloak:
+  admin:
+    server-url: http://localhost:8080
+    auth-realm: master
+    target-realm: demo
+    client-id: admin-cli
+    username: admin
+    password: password
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+
